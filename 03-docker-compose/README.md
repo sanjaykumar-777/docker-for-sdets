@@ -10,6 +10,16 @@
 
 Run all commands from `03-docker-compose/`.
 
+## Before the first run
+
+The database password and name come from a `.env` file, which Git ignores. Create it from the example, then set your own `DB_PASSWORD`:
+
+```bash
+cp -n .env.example .env    # -n keeps an existing .env
+```
+
+MySQL sets the password only when the data folder is empty. To change it later, edit `.env`, then run `docker compose down -v` and start again. This deletes the data.
+
 ## Task 1: Start MySQL and Adminer together
 
 **What I had to do:** describe both containers in `compose.yaml`, seed the database from `mysql-init/01-seed.sql`, and keep its data in the `dbdata` volume.
@@ -22,7 +32,7 @@ docker compose ps          # check what is running
 docker volume ls           # the volume is named 03-docker-compose_dbdata
 ```
 
-**Result:** Adminer opens at http://localhost:8081. Log in with server `db`, user `root`, password `test`, database `shop`. The `users` table holds:
+**Result:** Adminer opens at http://localhost:8081. Log in with server `db`, user `root`, and the `DB_PASSWORD` and `DB_NAME` values from `.env` (`shop` by default). The `users` table holds:
 
 ```text
 id  name   role
@@ -89,6 +99,7 @@ Running 1 test using 1 worker
 - **Seed scripts run only when the data folder is empty.** After changing the SQL, I need `docker compose down -v` and then `up` again. Plain `down` keeps the old data.
 - **Profiles keep the tests out of a normal `up`.** `tests` has `profiles: ["test"]`, so it runs only when I ask for it.
 - **The Playwright versions must match.** The image (`v1.55.0`) and `@playwright/test` (`1.55.0`) need the same version, so the browsers match.
+- **Settings belong in `.env`, not in `compose.yaml`.** Compose fills in `${DB_PASSWORD}` from it. Git ignores `.env`, and `.env.example` shows what to set.
 - **`BASE_URL` lets the same tests run in both places:** against `localhost:8081` on my Mac, or `adminer:8080` in Docker.
 
 ## Where I would use this at work

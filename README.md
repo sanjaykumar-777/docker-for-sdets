@@ -8,11 +8,11 @@ Each folder holds the commands and files I used, what broke, and what I learned.
 
 | Stage | Topic | Outcome | Status |
 |---|---|---|---|
-| 01 | Container basics | Run, inspect, debug and clean up any container | In progress |
-| 02 | Local databases | A seeded test database I can reset in seconds | Not started |
+| 01 | [Container basics](01-container-basics/README.md) | Run, inspect, debug and clean up any container | Done |
+| 02 | Local databases | A seeded test database I can reset in seconds | Done |
 | 03 | [Docker Compose](03-docker-compose/README.md) | A one-command local test environment | Done |
-| 04 | Building images | My test suite packaged as an image | Not started |
-| 05 | SDET toolkit | UI and API tests against throwaway dependencies | Not started |
+| 04 | [Building images](04-building-images/README.md) | My test suite packaged as an image | Done |
+| 05 | [SDET toolkit](05-sdet-toolkit/README.md) | UI and API tests against throwaway dependencies | Done |
 | 06 | CI and debugging | A working pipeline and a troubleshooting checklist | Not started |
 | Final | Capstone project | App, seeded DB, mock API and tests in one command | Not started |
 
