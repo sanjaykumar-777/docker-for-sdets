@@ -10,7 +10,7 @@ Each folder holds the commands and files I used, what broke, and what I learned.
 |---|---|---|---|
 | 01 | Container basics | Run, inspect, debug and clean up any container | In progress |
 | 02 | Local databases | A seeded test database I can reset in seconds | Not started |
-| 03 | Docker Compose | A one-command local test environment | Not started |
+| 03 | [Docker Compose](03-docker-compose/README.md) | A one-command local test environment | Done |
 | 04 | Building images | My test suite packaged as an image | Not started |
 | 05 | SDET toolkit | UI and API tests against throwaway dependencies | Not started |
 | 06 | CI and debugging | A working pipeline and a troubleshooting checklist | Not started |
@@ -45,3 +45,12 @@ Commands I have used and understood, added as I go.
 | Command | What I use it for |
 |---|---|
 | `docker version` | Check that the client can reach the Docker server |
+| `docker compose up -d` | Start all services in the background |
+| `docker compose up -d --wait` | Start all services and return only when they are ready |
+| `docker compose ps` | See which services are running and healthy |
+| `docker compose exec db <command>` | Run a command inside the running `db` container |
+| `docker compose run --rm --build tests` | Rebuild the test image, run the tests, then remove the container |
+| `docker compose down` | Stop and remove the containers, but keep the data |
+| `docker compose down -v` | Also delete the volumes, so the database is seeded again next time |
+| `docker volume ls` | List the volumes that hold my data |
+| `docker inspect --format '{{json .State.Health}}' <container>` | See healthcheck results when a container is not healthy |

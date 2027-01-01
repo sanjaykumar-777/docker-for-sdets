@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>User page</title></head>
+<body>
+  <h1>User details</h1>
+  <p id="result">Loading...</p>
+  <script>
+    const id = new URLSearchParams(location.search).get('user') ?? '1';
+    const result = document.getElementById('result');
+    fetch('/api/users/' + encodeURIComponent(id))
+      .then(async (res) => {
+        if (res.status === 404) result.textContent = 'User not found';
+        else if (!res.ok) result.textContent = 'Something went wrong';
+        else result.textContent = 'Name: ' + (await res.json()).name;
+      })
+      .catch(() => { result.textContent = 'Something went wrong'; });
+  </script>
+</body>
+</html>
