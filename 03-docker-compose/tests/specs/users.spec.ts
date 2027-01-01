@@ -4,7 +4,7 @@ test('seeded user is visible in Adminer', async ({ page }) => {
   await page.goto('/');
   await page.fill('input[name="auth[server]"]', 'db');
   await page.fill('input[name="auth[username]"]', 'root');
-  await page.fill('input[name="auth[password]"]', 'test');
+  await page.fill('input[name="auth[password]"]', process.env.DB_PASSWORD ?? '');
   await page.fill('input[name="auth[db]"]', 'shop');
   await page.getByRole('button', { name: 'Login' }).click();
 

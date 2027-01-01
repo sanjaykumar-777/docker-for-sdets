@@ -4,13 +4,13 @@ services:
     ports:
       - "3306:3306"
     environment:
-      MYSQL_ROOT_PASSWORD: test
-      MYSQL_DATABASE: shop
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME}
     volumes:
       - dbdata:/var/lib/mysql
       - ./mysql-init:/docker-entrypoint-initdb.d:ro
     healthcheck:
-      test: ["CMD", "mysql", "-h127.0.0.1", "-uroot", "-ptest", "shop", "-e", "SELECT 1"]
+      test: ["CMD", "mysql", "-h127.0.0.1", "-uroot", "-p${DB_PASSWORD}", "${DB_NAME}", "-e", "SELECT 1"]
       interval: 5s
       timeout: 3s
       retries: 20
@@ -28,9 +28,9 @@ services:
     profiles: ["test"]
     environment:
       BASE_URL: http://adminer:8080
+      DB_PASSWORD: ${DB_PASSWORD}
     depends_on:
       - adminer
-    # NEW: save the report to your Mac
     volumes:
       - ./reports:/tests/playwright-report
 
