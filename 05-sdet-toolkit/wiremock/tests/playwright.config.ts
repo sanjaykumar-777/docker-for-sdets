@@ -6,7 +6,7 @@ export default defineConfig({
   workers: 4,
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
-    baseURL: process.env.BASE_URL ?? 'http://localhost:8081',
+    baseURL: process.env.BASE_URL ?? 'http://localhost:8083',
     screenshot: 'only-on-failure',
   },
 });
